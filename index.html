@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear, Myself</title>
+<meta name="description" content="Dear, Myself by Lettine: a four-week gratitude journal. A love letter to yourself.">
+<meta name="theme-color" content="#FBE7ED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dear, Myself">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;src:url(fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(fonts/GreatVibes-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/PinyonScript-Regular.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#FEF6F8;--blush:#FBE7ED;--blush2:#F5E2E6;--rose:#C3628D;--rose2:#D27A9E;--peach:#E59AA6;--ink:#5C3A4C;--ink2:#9A7584;--mauve:#B4899C;--line:rgba(214,130,165,.28);--card:#fff;--gold:#B8917A;
+--script:"Great Vibes",cursive;--serif:"Cormorant Garamond",Georgia,serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;font-feature-settings:"lnum" 1}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--serif);overflow-x:clip;font-variant-numeric:lining-nums}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+strong{color:var(--rose);font-weight:600}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sky{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60vmax 50vmax at 0% 0%,#FBE3EB 0%,transparent 70%),
+ radial-gradient(60vmax 50vmax at 100% 100%,#F8DDE7 0%,transparent 70%),
+ radial-gradient(40vmax 30vmax at 90% 8%,#FCEFF3 0%,transparent 70%),var(--bg)}
+#app{max-width:640px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 108px)}
+.view{animation:rise .55s var(--ease) both}
+.view.fwd{animation-name:fromR}.view.back{animation-name:fromL}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.stag>*{animation:rise .6s var(--ease) both}
+.stag>*:nth-child(2){animation-delay:.05s}.stag>*:nth-child(3){animation-delay:.1s}.stag>*:nth-child(4){animation-delay:.15s}.stag>*:nth-child(5){animation-delay:.2s}.stag>*:nth-child(6){animation-delay:.25s}.stag>*:nth-child(n+7){animation-delay:.3s}
+</style>
+<div class="sky"></div>
+
+<style>
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;
+ background:radial-gradient(55vmax 45vmax at 50% 42%,#fff 0%,rgba(255,255,255,.4) 45%,transparent 75%),linear-gradient(180deg,#FBE7ED,#F5E2E6 55%,#FBE7ED);
+ transition:opacity .8s var(--ease),transform .9s var(--ease)}
+#cover.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.brand{font:600 13px/1 var(--serif);letter-spacing:.42em;color:var(--rose);padding-left:.42em}
+.ed{font:500 11px/1 var(--serif);letter-spacing:.3em;color:var(--mauve);margin-top:10px}
+.title{margin:8vh 0 4vh;line-height:.9}
+.title .t1{display:block;font:400 clamp(72px,18vw,128px)/1 var(--serif);color:#B85583;margin-left:-1.2em}
+.title .t2{display:block;font:400 clamp(84px,21vw,150px)/1 "Pinyon Script",cursive;color:var(--peach);margin:-.05em 0 0 .9em;letter-spacing:.04em}
+.spark{width:16px;height:16px;fill:#E7A1BA;display:block;margin:0 auto;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.8) rotate(20deg)}}
+.tag{font:500 12px/1 var(--serif);letter-spacing:.32em;color:var(--rose);margin:3vh 0 2vh}
+.cline{font:italic 400 19px/1.5 var(--serif);color:#9A5577}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;
+ background:var(--rose);color:#fff;font:600 15px/1 var(--serif);letter-spacing:.16em;text-decoration:none;box-shadow:0 10px 26px -10px rgba(195,98,141,.7);transition:transform .25s var(--ease),box-shadow .25s}
+.pill:active{transform:scale(.96)}
+.pill.soft{background:#fff;color:var(--rose);box-shadow:none;border:1px solid var(--line)}
+#cover .pill{margin-top:5vh}
+.cover-in>*{animation:rise .9s var(--ease) both}.cover-in>*:nth-child(2){animation-delay:.15s}.cover-in>*:nth-child(3){animation-delay:.3s}.cover-in>*:nth-child(4){animation-delay:.45s}.cover-in>*:nth-child(5){animation-delay:.6s}.cover-in>*:nth-child(6){animation-delay:.75s}
+</style>
+<div id="cover"><div class="cover-in">
+ <div><div class="brand">LETTINE</div><div class="ed">THE FOUR-WEEK EDITION</div></div>
+ <h1 class="title"><span class="t1">Dear,</span><span class="t2">Myself</span></h1>
+ <svg class="spark" viewBox="0 0 24 24"><path d="M12 0C12.4 8.6 15.4 11.6 24 12 15.4 12.4 12.4 15.4 12 24 11.6 15.4 8.6 12.4 0 12 8.6 11.6 11.6 8.6 12 0Z"/></svg>
+ <div class="tag">A LOVE LETTER TO YOURSELF</div>
+ <div class="cline">Because you deserve to enjoy<br>the life you're so busy building.</div>
+ <button class="pill" id="open">Open your letter</button>
+</div></div>
+
+<style>
+/* shared bits */
+.k{font:600 12px/1.3 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:var(--mauve)}
+h1.h,h2.h{font:400 clamp(44px,11vw,58px)/1.05 var(--script);color:var(--rose);margin:6px 0 14px}
+h2.h{font-size:38px;margin:0 0 8px}
+.lead{font-size:19px;color:var(--ink);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 20px;margin:0 0 16px;position:relative}
+.card.lab{padding-top:30px;margin-top:26px}
+.lbl{position:absolute;top:-13px;left:20px;background:var(--rose);color:#fff;font:600 12px/26px var(--serif);letter-spacing:.24em;padding:0 14px;border-radius:999px}
+.lbl.n{background:#9E4A74}
+.q{font:italic 400 18px/1.4 var(--serif);color:var(--ink2);margin:18px 0 4px;display:block}
+.q:first-child{margin-top:0}
+.prompt{font:500 22px/1.35 var(--serif);color:var(--ink);margin:0 0 6px}
+textarea,input.tx{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;resize:none;overflow:hidden;
+ font:400 18px/1.6 var(--serif);color:var(--ink);padding:6px 2px 8px;min-height:44px;outline:none;transition:border-color .3s}
+textarea:focus,input.tx:focus{border-bottom-color:var(--rose2)}
+textarea::placeholder,input.tx::placeholder{color:#D5B5C2;font-style:italic}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:6px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:600 12px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--mauve);text-decoration:none}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--blush);font:600 11.5px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.saved{white-space:nowrap;font:italic 14px var(--serif);color:var(--mauve);opacity:0;transition:opacity .4s}
+.saved.on{opacity:1}
+.quote{text-align:center;font:400 28px/1.3 var(--script);color:var(--gold);margin:26px 8px 10px}
+</style>
+
+<main id="app" aria-live="polite"></main>
+
+<style>
+/* bottom bar */
+.bar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;
+ background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(160,70,110,.45);transition:transform .5s var(--ease),opacity .5s}
+.bar.hide{transform:translate(-50%,140%);opacity:0}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:74px;height:54px;border-radius:999px;text-decoration:none;color:var(--mauve);font:600 11px/1 var(--serif);letter-spacing:.08em;transition:background .35s var(--ease),color .35s}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bar a.on{background:var(--blush);color:var(--rose)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-220%);opacity:0;z-index:60;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:italic 16px var(--serif);color:var(--rose);transition:transform .5s var(--ease)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast{transition:transform .5s var(--ease),opacity .4s}
+</style>
+<nav class="bar" id="bar" aria-label="Main">
+ <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Home</a>
+ <a href="#today" data-t="today"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Today</a>
+ <a href="#weeks" data-t="weeks"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Weeks</a>
+ <a href="#stuck" data-t="stuck"><svg viewBox="0 0 24 24"><path d="M12 3c.4 4.8 2.2 6.6 7 7-4.8.4-6.6 2.2-7 7-.4-4.8-2.2-6.6-7-7 4.8-.4 6.6-2.2 7-7Z"/><path d="M19 16c.2 1.8.8 2.4 2.5 2.5-1.7.2-2.3.8-2.5 2.5-.2-1.7-.8-2.3-2.5-2.5 1.7-.1 2.3-.7 2.5-2.5Z"/></svg>Stuck?</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<style>
+/* home */
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 18px}
+.hello .h{margin:2px 0 0}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .tr{stroke:var(--blush)}.ring .pr{stroke:var(--peach);stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:500 30px/1 var(--serif);color:var(--rose)}
+.ring b small{display:block;font:600 10px/1.4 var(--serif);letter-spacing:.18em;color:var(--mauve)}
+.today{display:block;text-decoration:none;background:linear-gradient(135deg,#fff 0%,#FDF0F4 100%);border:1px solid var(--line);border-radius:30px;padding:24px 22px;margin-bottom:18px;position:relative;overflow:hidden;transition:transform .3s var(--ease)}
+.today:active{transform:scale(.985)}
+.today::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,#FBD9E4,transparent)}
+.today .prompt{position:relative;z-index:1;margin:10px 0 18px}
+.today .go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--serif);letter-spacing:.16em;color:var(--rose);text-transform:uppercase}
+.today .go i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;font-style:normal;transition:transform .3s var(--ease)}
+.today:hover .go i{transform:translateX(4px)}
+.grid28 .wk{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.grid28 .wk:first-of-type{border-top:0;padding-top:4px}
+.wkn{display:flex;justify-content:space-between;align-items:baseline;text-decoration:none}
+.wkn span{font:400 25px/1.1 var(--script);color:var(--rose)}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dot{aspect-ratio:1;max-width:52px;width:100%;justify-self:center;display:grid;place-items:center;border-radius:50%;border:1px solid #EBB0C6;background:#fff;text-decoration:none;font:600 16px/1 var(--serif);color:#9A5577;transition:transform .25s var(--ease),background .4s}
+.dot:active{transform:scale(.9)}
+.dot.sun{background:var(--blush)}
+.dot.done{background:var(--peach);border-color:var(--peach);color:#fff}
+.dot.next{box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--rose2)}
+.dh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font:600 11px/1 var(--serif);letter-spacing:.16em;color:var(--mauve);margin-bottom:2px}
+.moods{display:flex;align-items:flex-end;gap:3px;height:64px;margin-top:8px}
+.moods i{flex:1;border-radius:6px 6px 2px 2px;background:var(--blush);min-height:4px;transition:height 1s var(--ease)}
+.moods i.m{background:linear-gradient(180deg,var(--peach),#F3C2CC)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{display:flex;flex-direction:column;justify-content:center;min-height:96px;padding:16px 18px;border-radius:24px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:transform .25s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile b{font:400 28px/1.1 var(--script);color:var(--rose);font-weight:400}
+.tile span{font:600 11px/1.3 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--mauve);margin-top:6px}
+.note{font:italic 15px/1.5 var(--serif);color:var(--ink2);text-align:center;margin:6px 0 0}
+</style>
+
+<style>
+/* locked + unlock */
+.dot.lock{background:rgba(255,255,255,.55);border-style:dashed;color:#D2AFBE}
+.lockic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;vertical-align:-2px}
+.chip.lk{background:#fff;border:1px dashed #E3B5C7;color:var(--mauve)}
+.ul-hero{text-align:center;padding:10px 4px 6px}
+.ul-hero .h{margin-bottom:6px}
+.ul-w{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ul-w:first-child{border-top:0;padding-top:0}
+.ul-w .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:500 20px var(--serif);color:var(--rose)}
+.ul-w b{display:block;font:400 25px/1.1 var(--script);color:var(--rose)}
+.ul-w span{font:italic 15px var(--serif);color:var(--ink2)}
+.incl{margin:0;padding:0;list-style:none}
+.incl li{padding:8px 0 8px 28px;position:relative;font-size:17.5px}
+.incl li::before{content:"♡";position:absolute;left:2px;color:var(--peach)}
+.peek{position:relative;overflow:hidden;border-radius:22px;margin:0 0 16px}
+.peek .card{margin:0;filter:blur(3px);opacity:.7}
+.peek::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(254,246,248,.9) 85%)}
+.price{font:500 40px/1 var(--serif);color:var(--rose);margin:4px 0 2px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;width:100%;border:1px dashed var(--line);border-radius:20px;background:rgba(255,255,255,.6);padding:8px 16px;cursor:pointer;text-align:left}
+.switch .sw{flex:none;width:46px;height:28px;border-radius:999px;background:#EED5DF;position:relative;transition:background .3s}
+.switch .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.switch.on .sw{background:var(--peach)}.switch.on .sw::after{transform:translateX(18px)}
+.switch b{display:block;font:500 17px var(--serif)}.switch small{font:italic 14px var(--serif);color:var(--ink2)}
+.pbadge{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:25;font:600 11px/1 var(--serif);letter-spacing:.16em;color:#fff;background:var(--mauve);padding:7px 12px;border-radius:999px;text-decoration:none}
+
+/* code form */
+.codef{margin-top:26px}.codef .row{margin-top:8px}
+
+/* day + week */
+.dayhead{margin-bottom:4px}
+.dayhead h1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hearts{display:flex;gap:6px;margin-top:6px}
+.heart{width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;position:relative;display:grid;place-items:center}
+.heart svg{width:38px;height:38px;fill:transparent;stroke:#E393B4;stroke-width:1.3;transition:fill .35s var(--ease),transform .35s var(--ease)}
+.heart span{position:absolute;font:600 13px/1 var(--serif);color:#C3628D;margin-top:-2px}
+.heart.on svg{fill:var(--peach);stroke:var(--peach);transform:scale(1.12)}
+.heart.on span{color:#fff}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.pager a{flex:1;text-align:center}
+.essay p{margin:0 0 14px;font-size:18.5px}
+.essay p:first-child::first-letter{float:left;font:400 62px/.8 var(--script);color:var(--rose);margin:8px 8px 0 0}
+.big{font:500 90px/1 var(--serif);color:#F4CFDB;margin:-10px 0 -36px}
+.dl a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 4px;border-top:1px solid var(--line);text-decoration:none}
+.dl a:first-child{border-top:0}
+.dl .c{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #EBB0C6;display:grid;place-items:center;font:600 14px var(--serif);color:#9A5577}
+.dl .c.done{background:var(--peach);border-color:var(--peach);color:#fff}
+.dl .t{flex:1}
+.dl .t b{display:block;font:500 19px/1.2 var(--serif)}
+.dl .t span{font:italic 15px/1.3 var(--serif);color:var(--ink2)}
+.dl .ar{color:var(--rose2);font-size:22px}
+.wkcard{display:block;text-decoration:none}
+.bar2{height:6px;border-radius:6px;background:var(--blush);overflow:hidden;margin-top:12px}
+.bar2 i{display:block;height:100%;background:var(--peach);border-radius:6px;transition:width 1s var(--ease)}
+.week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:8px}
+.week7 b{font:600 11px var(--serif);letter-spacing:.14em;color:var(--mauve)}
+.week7 i{display:block;width:30px;height:30px;margin:6px auto 0;border-radius:50%;border:1px solid #EBB0C6}
+.week7 i.on{background:var(--peach);border-color:var(--peach)}
+svg.chart{width:100%;height:130px;display:block;margin-top:6px;overflow:visible}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:999px;padding:0 18px 0 8px;background:#fff;cursor:pointer;font:500 16px var(--serif);color:var(--ink)}
+.toggle i{width:28px;height:28px;border-radius:50%;border:1px solid #EBB0C6;display:grid;place-items:center;transition:background .3s}
+.toggle.on i{background:var(--peach);border-color:var(--peach)}
+.toggle.on i::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.scale{display:grid;grid-template-columns:86px repeat(10,minmax(0,1fr));align-items:center;gap:4px;padding:6px 0}
+.scale span{font:italic 16px var(--serif);color:var(--ink2)}
+.scale button{aspect-ratio:1;border-radius:50%;border:1px solid #EBB0C6;background:#fff;cursor:pointer;font:600 12px var(--serif);color:#9A5577;padding:0;min-height:26px;position:relative;transition:background .3s}
+.scale button.on{background:var(--peach);border-color:var(--peach);color:#fff}
+.scale button.was::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px dashed var(--mauve)}
+.steps .s{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.steps .s:first-child{border-top:0;padding-top:0}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:600 15px var(--serif);color:var(--rose)}
+.steps b{display:block;font:500 19px/1.3 var(--serif);margin-bottom:2px}
+.steps p{margin:0;font-size:17px;color:var(--ink)}
+.stat{font:500 44px/1 var(--serif);color:var(--rose)}
+.center{text-align:center}
+</style>
+
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const SPK = '<svg viewBox="0 0 24 24"><path d="M12 0C12.4 8.6 15.4 11.6 24 12 15.4 12.4 12.4 15.4 12 24 11.6 15.4 8.6 12.4 0 12 8.6 11.6 11.6 8.6 12 0Z"/></svg>';
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12.2 20.6C8.4 18 3.1 14.1 2.4 9.7 1.9 6.3 4.3 3.7 7.1 3.9c2.1.1 3.6 1.6 4.9 3.6 1.2-2.1 2.9-3.7 5.2-3.7 2.9.1 4.8 2.9 4.3 6-.7 4.4-5.6 8.3-9.3 10.8"/></svg>';
+const DAYS = [...D.DAYS, 'Sunday'];
+const ANG = [...D.ANGLES, 'Send thanks + look back'];
+
+/* ---------- order of letters ---------- */
+const SEQ = [];
+for (let w = 1; w <= 4; w++) for (let d = 1; d <= 7; d++) SEQ.push(d === 7 ? `w${w}sun` : `w${w}d${d}`);
+const dayNo = k => SEQ.indexOf(k) + 1;
+
+/* ---------- storage: local first, synced to db when available ---------- */
+const LS = 'dearmyself.v1';
+let E = {};
+try { E = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { E = {}; }
+let db = null, uid = null;
+const queue = {};
+function persistLocal() { try { localStorage.setItem(LS, JSON.stringify(E)); } catch (e) {} }
+function remote(key) { return; /* cloud sync: connect accounts here in phase 2 */
+  if (!db || !uid) return;
+  const q = queue[key] || (queue[key] = { busy: false, again: false });
+  if (q.busy) { q.again = true; return; }
+  q.busy = true;
+  db.doc(`data/users/${uid}/${key}`).set({ k: key, t: E[key]?._t || Date.now(), v: E[key] || {} })
+    .catch(() => {}).finally(() => { q.busy = false; if (q.again) { q.again = false; remote(key); } });
+}
+const timers = {};
+function setVal(key, field, val) {
+  const p = E[key] || (E[key] = {});
+  p[field] = val; p._t = Date.now();
+  persistLocal();
+  clearTimeout(timers[key]);
+  timers[key] = setTimeout(() => remote(key), 700);
+  flashSaved();
+}
+const get = (key, f) => (E[key] || {})[f] ?? '';
+function filled(key) {
+  const p = E[key]; if (!p) return false;
+  return Object.entries(p).some(([f, v]) => f !== '_t' && f !== 'date' && v !== '' && v !== false && v != null);
+}
+const FREE_DAYS = 7;
+let unlocked = false, owner = false, preview = false;
+try { unlocked = localStorage.getItem('dm.unlocked') === '1'; owner = localStorage.getItem('dm.owner') === '1'; preview = localStorage.getItem('dm.preview') === '1'; } catch (e) {}
+const full = () => unlocked && !preview;
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.trim().toUpperCase())); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function tryCode(code) {
+  const h = await sha(code), cfg = window.LETTINE || {};
+  const isOwner = (cfg.ownerCodes || []).includes(h), ok = isOwner || (cfg.unlockCodes || []).includes(h);
+  if (!ok) return false;
+  unlocked = true; preview = false; if (isOwner) owner = true;
+  try { localStorage.setItem('dm.unlocked', '1'); localStorage.setItem('dm.preview', '0'); if (isOwner) localStorage.setItem('dm.owner', '1'); } catch (e) {}
+  return true;
+}
+const locked = k => !full() && SEQ.includes(k) && dayNo(k) > FREE_DAYS;
+const weekLocked = w => !full() && w > 1;
+const LOCK = '<svg class="lockic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const doneCount = () => SEQ.filter(filled).length;
+const nextKey = () => SEQ.find(k => !filled(k) && !locked(k)) || (full() ? null : (SEQ.some(k => locked(k)) ? 'unlock' : null));
+
+
+
+let sv;
+function flashSaved() {
+  const el = $('.saved'); if (!el) return;
+  el.classList.add('on'); clearTimeout(sv); sv = setTimeout(() => el.classList.remove('on'), 1400);
+}
+let tt;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* ---------- small builders ---------- */
+const field = (key, f, label, rows = 2, ph = 'Write here…') =>
+  `${label ? `<label class="q" for="${key}-${f}">${md(label)}</label>` : ''}<textarea id="${key}-${f}" data-k="${key}" data-f="${f}" rows="${rows}" placeholder="${esc(ph)}">${esc(get(key, f))}</textarea>`;
+const top = (backHref, backTxt) => `<div class="top"><a class="back" href="#${backHref}">‹ ${esc(backTxt)}</a><span class="saved">Saved ♡</span></div>`;
+function heartsRow(key) {
+  const v = +get(key, 'mood') || 0;
+  return `<div class="hearts" role="radiogroup" aria-label="Today's mood">${[1,2,3,4,5].map(n =>
+    `<button class="heart${v === n ? ' on' : ''}" data-k="${key}" data-mood="${n}" role="radio" aria-checked="${v === n}" aria-label="Mood ${n} of 5">${HEART}<span>${n}</span></button>`).join('')}</div>`;
+}
+const weekOf = k => +k[1];
+const pageLink = (k) => {
+  const w = weekOf(k), d = k.endsWith('sun') ? 7 : +k.slice(3);
+  return { w, d, name: DAYS[d - 1], ang: ANG[d - 1] };
+};
+
+/* ---------- views ---------- */
+const V = {};
+
+V.home = () => {
+  const n = doneCount(), nk = nextKey();
+  const h = new Date().getHours();
+  const hi = h < 5 ? 'Still up?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const C = 2 * Math.PI * 42;
+  let todayCard;
+  if (nk === 'unlock') {
+    todayCard = `<a class="today" href="#unlock"><div class="k">your free week is complete ♡</div><div class="prompt">Seven letters to yourself. Ready for the next three weeks?</div><span class="go">${LOCK} Unlock all 28 days <i>›</i></span></a>`;
+  } else if (nk) {
+    const p = pageLink(nk), wk = D.WEEKS[p.w - 1];
+    const pr = p.d === 7 ? D.T.who : wk.prompts[p.d - 1];
+    todayCard = `<a class="today" href="#${nk}"><div class="k">${n ? 'Your next letter' : 'Your first letter'} · day ${dayNo(nk)} of 28</div>
+      <div class="prompt">${esc(pr)}</div><span class="go">${esc(p.name)} · ${esc(p.ang)} <i>›</i></span></a>`;
+  } else {
+    todayCard = `<a class="today" href="#letter"><div class="k">all 28 letters written</div><div class="prompt">You finished something. Your month-one letter is waiting.</div><span class="go">Read it <i>›</i></span></a>`;
+  }
+  const rows = [1,2,3,4].map(w => `<div class="wk"><a class="wkn" href="#w${w}"><span>${esc(D.WEEKS[w-1].theme)}</span><b class="k">${weekLocked(w) ? LOCK + ' ' : ''}week ${w}</b></a>
+    <div class="dots">${[1,2,3,4,5,6,7].map(d => { const k = d === 7 ? `w${w}sun` : `w${w}d${d}`;
+      if (locked(k)) return `<a class="dot lock" href="#unlock" aria-label="Day ${dayNo(k)}, locked">${dayNo(k)}</a>`;
+      return `<a class="dot${d === 7 ? ' sun' : ''}${filled(k) ? ' done' : ''}${k === nk ? ' next' : ''}" href="#${k}" aria-label="Day ${dayNo(k)}">${dayNo(k)}</a>`; }).join('')}</div></div>`).join('');
+  const moods = SEQ.map(k => { const m = +get(k, 'mood') || 0; return `<i class="${m ? 'm' : ''}" style="height:${m ? 12 + m * 10 : 4}px"></i>`; }).join('');
+  const anyMood = SEQ.some(k => +get(k, 'mood'));
+  return `<div class="stag">
+    <div class="hello"><div><div class="k">${esc(hi)}</div><h1 class="h">Dear, <span style="color:var(--peach)">Myself</span></h1></div>
+      <div class="ring"><svg viewBox="0 0 96 96"><circle class="tr" cx="48" cy="48" r="42"/><circle class="pr" cx="48" cy="48" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C * (1 - n / 28)}"/></svg><b><span>${n}<small>OF 28</small></span></b></div></div>
+    ${todayCard}
+    <div class="card grid28"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="k">My 28 days</span><span class="note" style="margin:0">tap any day</span></div>
+      <div class="dh"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>${rows}</div>
+    <div class="card"><div class="k">My moods</div><div class="moods" aria-hidden="true">${moods}</div>
+      <p class="note">${anyMood ? 'Every heart you tap at night grows a bar here.' : 'Tap a mood heart at night and your month will draw itself here.'}</p></div>
+    <div class="tiles">
+      <a class="tile" href="#howto"><b>How to use</b><span>a little instruction</span></a>
+      <a class="tile" href="#why"><b>Why I started</b><span>come back to this</span></a>
+      <a class="tile" href="#start"><b>Starting point</b><span>before day 1</span></a>
+      <a class="tile" href="#welcome"><b>Welcome back</b><span>after a gap</span></a>
+      <a class="tile" href="#stuck"><b>Stuck?</b><span>start here</span></a>
+      <a class="tile" href="#mine"><b>My journal</b><span>backup + install</span></a>
+    </div>${owner ? `<button class="switch${preview ? ' on' : ''}" id="pv"><span><b>Preview as a free user</b><small>Only you see this. Customers get days 1–7 free.</small></span><span class="sw"></span></button>` : ''}</div>`;
+};
+
+V.weeks = () => {
+  const cards = [1,2,3,4].map(w => {
+    const ks = SEQ.slice((w-1)*7, w*7), n = ks.filter(filled).length, wk = D.WEEKS[w-1];
+    return `<a class="card wkcard" href="#w${w}"><div class="row" style="justify-content:space-between"><span class="k">week ${w}${wk.tag ? ' · ' + esc(wk.tag) : ''}</span>${weekLocked(w) ? `<span class="chip lk">${LOCK}&nbsp;locked</span>` : `<span class="k">${n}/7</span>`}</div>
+      <h2 class="h" style="margin:6px 0 0">${esc(wk.theme)}</h2><div class="bar2"><i style="width:${n/7*100}%"></i></div></a>`;
+  }).join('');
+  return `<div class="stag"><div class="k">four weeks, one letter a day</div><h1 class="h">My weeks</h1>${cards}
+    <div class="tiles"><a class="tile" href="#${full() ? 'letter' : 'unlock'}"><b>Month one</b><span>${full() ? '' : LOCK + ' '}a letter for you</span></a><a class="tile" href="#${full() ? 'review' : 'unlock'}"><b>Look back</b><span>${full() ? '' : LOCK + ' '}monthly review</span></a></div></div>`;
+};
+
+V.week = (w) => {
+  const wk = D.WEEKS[w-1];
+  const list = [1,2,3,4,5,6,7].map(d => { const k = d === 7 ? `w${w}sun` : `w${w}d${d}`;
+    return `<a href="#${locked(k) ? 'unlock' : k}"><span class="c${filled(k) ? ' done' : ''}">${locked(k) ? LOCK : dayNo(k)}</span><span class="t"><b>${DAYS[d-1]}</b><span>${esc(ANG[d-1])}</span></span><span class="ar">›</span></a>`; }).join('');
+  return `${top('weeks', 'My weeks')}<div class="stag"><div class="big" aria-hidden="true">0${w}</div><div class="k">week ${w}${wk.tag ? ' · ' + esc(wk.tag) : ''}</div><h1 class="h">${esc(wk.theme)}</h1>
+    <div class="card essay"><h2 class="h">${esc(wk.essay_title.replace(/\*\*/g, ''))}</h2>${wk.essay.map(p => `<p>${md(p)}</p>`).join('')}</div>
+    <div class="k" style="margin:22px 0 8px">your seven days</div><div class="card dl">${list}</div></div>`;
+};
+
+function pager(k) {
+  const i = SEQ.indexOf(k);
+  const pv = SEQ[i-1], nx = SEQ[i+1];
+  return `<div class="pager">${pv ? `<a class="pill soft" href="#${pv}">‹ Day ${i}</a>` : `<a class="pill soft" href="#w${weekOf(k)}">‹ Week</a>`}
+    ${nx ? (locked(nx) ? `<a class="pill" href="#unlock">${LOCK} Unlock day ${i+2}</a>` : `<a class="pill" href="#${nx}">Day ${i+2} ›</a>`) : `<a class="pill" href="#letter">Month one ›</a>`}</div>`;
+}
+
+V.day = (w, d) => {
+  const k = `w${w}d${d}`, wk = D.WEEKS[w-1];
+  return `${top('w' + w, 'week ' + w)}<div class="stag">
+    <div class="dayhead"><div class="k">day ${dayNo(k)} of 28</div><h1 class="h">${DAYS[d-1]} <span class="chip">${esc(ANG[d-1])}</span></h1></div>
+    <div class="card lab"><span class="lbl">MORNING</span>
+      <p class="prompt">${esc(wk.prompts[d-1])}</p>${field(k, 'am', '', 3, 'Write about one thing, with detail…')}
+      ${field(k, 'deeper', D.T.deeper, 2)}${field(k, 'promise', D.T.better, 1)}${field(k, 'affirm', D.T.affirm, 1)}</div>
+    <div class="card lab"><span class="lbl n">NIGHT</span>
+      ${field(k, 'good', D.T.good, 2)}${field(k, 'notice', D.T.notice, 1)}${field(k, 'learn', D.T.learn, 1)}
+      <span class="q">Today's mood</span>${heartsRow(k)}</div>
+    <div class="quote">${esc(wk.quotes[d-1] || '')}</div>${pager(k)}</div>`;
+};
+
+function moodChart(w) {
+  const vals = [1,2,3,4,5,6].map(d => +get(`w${w}d${d}`, 'mood') || 0);
+  const W = 300, H = 110, x = i => 16 + i * (W - 32) / 5, y = v => H - 12 - (v - 1) * (H - 30) / 4;
+  const pts = vals.map((v, i) => v ? [x(i), y(v)] : null);
+  const path = pts.filter(Boolean).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Mood this week">
+    ${[1,2,3,4,5].map(v => `<line x1="16" x2="${W-16}" y1="${y(v)}" y2="${y(v)}" stroke="#F3D6E0" stroke-width=".8"/>`).join('')}
+    ${path ? `<path d="${path}" fill="none" stroke="#E59AA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    ${pts.map(p => p ? `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#E59AA6" stroke-width="2"/>` : '').join('')}
+    ${D.DAYS.map((n, i) => `<text x="${x(i)}" y="${H + 12}" text-anchor="middle" font-size="11" fill="#B4899C" font-family="Cormorant Garamond">${n.slice(0,3).toUpperCase()}</text>`).join('')}</svg>`;
+}
+
+V.sun = (w) => {
+  const k = `w${w}sun`, sent = !!get(k, 'sent');
+  const showed = [1,2,3,4,5,6,7].map(d => { const kk = d === 7 ? k : `w${w}d${d}`; return `<div><b>${'MTWTFSS'[d-1]}</b><i class="${filled(kk) || d === 7 ? 'on' : ''}"></i></div>`; }).join('');
+  const anyMood = [1,2,3,4,5,6].some(d => +get(`w${w}d${d}`, 'mood'));
+  return `${top('w' + w, 'week ' + w)}<div class="stag">
+    <div class="dayhead"><div class="k">day ${dayNo(k)} of 28</div><h1 class="h">Sunday <span class="chip">send thanks + look back</span></h1></div>
+    <div class="card lab"><span class="lbl">SEND THANKS</span>
+      ${field(k, 'who', D.T.who, 1)}${field(k, 'say', D.T.say, 4)}
+      <button class="toggle${sent ? ' on' : ''}" data-k="${k}" data-toggle="sent" aria-pressed="${sent}"><i></i>Sent it ♡</button>
+      ${field(k, 'reaction', 'Their reaction / how I felt', 2)}</div>
+    <div class="card lab"><span class="lbl n">THIS WEEK</span>
+      <span class="q">I showed up this week</span><div class="week7">${showed}</div>
+      <span class="q" style="margin-top:22px">My mood this week</span>${anyMood ? moodChart(w) : `<p class="note" style="text-align:left">Tap a mood heart on each night page and your week draws itself here.</p>`}
+      ${field(k, 'best', D.T.best, 2)}${field(k, 'hardest', D.T.hardest, 2)}${field(k, 'why', D.T.why_check, 2)}${field(k, 'next', D.T.nextweek, 1)}</div>
+    <div class="quote">${esc(D.WEEKS[w-1].quotes[6] || 'Say it while you can: thank you.')}</div>${pager(k)}</div>`;
+};
+
+V.unlock = () => {
+  const w1 = SEQ.slice(0, 7).filter(filled).length;
+  const fin = w1 >= 7 || filled('w1sun');
+  const wk = D.WEEKS[1];
+  return `${top('home', 'Home')}<div class="stag">
+    <div class="ul-hero"><div class="k">${fin ? 'you finished your free week ♡' : `${w1} of 7 free letters written`}</div>
+      <h1 class="h">Keep writing to yourself</h1>
+      <p class="lead">${md(fin ? '**You showed up for seven days.** That is the hardest part. The next three weeks go deeper.' : 'Your first week is free. When you are ready, **three more weeks** are waiting for you.')}</p></div>
+    <div class="peek" aria-hidden="true"><div class="card lab"><span class="lbl">DAY 8 · MORNING</span><p class="prompt">${esc(wk.prompts[0])}</p><textarea rows="2" tabindex="-1" placeholder="Write here…"></textarea></div></div>
+    <div class="card">${[2,3,4].map(w => `<div class="ul-w"><span class="n">${w}</span><div><b>${esc(D.WEEKS[w-1].theme)}</b><span>${esc(D.WEEKS[w-1].essay_title.replace(/\*\*/g, ''))}</span></div></div>`).join('')}</div>
+    <div class="card"><ul class="incl"><li>21 more letters, with a new question every day</li><li>Three weekly essays and three Sunday "send thanks" pages</li><li>Your month-one letter and monthly review, showing how far you've come</li><li>Everything you have written so far stays with you</li></ul></div>
+    <div class="center"><div class="k">one-time unlock</div><div class="price">${esc((window.LETTINE || {}).price || 'Coming soon')}</div><p class="note" style="margin-bottom:16px">yours to keep · no subscription</p>
+      <button class="pill" id="buy">Unlock all 28 days</button>
+      <form id="codeform" class="codef"><label class="q" for="code" style="text-align:center">Already bought it, or have a gift code?</label>
+        <div class="row" style="justify-content:center"><input class="tx" id="code" autocomplete="off" autocapitalize="characters" placeholder="Enter your unlock code" style="max-width:260px;text-align:center"><button class="pill soft" type="submit">Unlock</button></div></form>
+      ${owner && preview ? `<p class="note" style="margin-top:14px">You're previewing the free version. Turn the switch off on Home to see everything.</p>` : ''}</div></div>`;
+};
+
+V.mine = () => `${top('home', 'Home')}<div class="stag"><div class="k">your letters, kept safe</div><h1 class="h">My journal</h1>
+  <p class="lead">Your letters are saved **privately on this device**. Nobody else can read them, not even us. Save a backup now and then, especially before changing phones.</p>
+  <div class="card"><b style="font:500 20px var(--serif)">Save a backup</b><p style="margin:4px 0 14px;color:var(--ink2)">Downloads one small file with everything you've written.</p><button class="pill" id="exportb">Download my backup</button></div>
+  <div class="card"><b style="font:500 20px var(--serif)">Bring my letters back</b><p style="margin:4px 0 14px;color:var(--ink2)">Choose a backup file you saved earlier.</p><label class="pill soft" for="importf" style="cursor:pointer">Choose backup file</label><input type="file" id="importf" accept="application/json,.json" hidden></div>
+  <div class="card"><b style="font:500 20px var(--serif)">Add to your home screen</b><p style="margin:4px 0 0;color:var(--ink2)">iPhone: tap Share, then "Add to Home Screen". Android: tap the ⋮ menu, then "Install app". It opens full screen, like an app, and works offline.</p></div>
+  <p class="note">${full() ? 'Full journal unlocked ♡' : 'Free week · days 1–7'}</p></div>`.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+V.howto = () => `${top('home', 'Home')}<div class="stag"><div class="k">a little instruction</div><h1 class="h">How to use</h1><p class="lead">${md(D.T.howto_lead)}</p>
+  <div class="card steps">${D.T.steps.map(([t, b], i) => `<div class="s"><span class="n">${i+1}</span><div><b>${esc(t)}</b><p>${md(b)}</p></div></div>`).join('')}</div>
+  <div class="center"><a class="pill" href="#today">Start my letter</a></div></div>`;
+
+V.stuck = () => `<div class="stag"><div class="top"><span class="k">for the blank-page days</span><span class="saved">Saved ♡</span></div><h1 class="h">Stuck? Start here</h1><p class="lead">${esc(D.T.rescue_lead)}</p>
+  <div class="card steps">${D.RESCUE.map(([t, b]) => `<div class="s"><span class="n" style="padding:8px">${SPK.replace('<svg', '<svg style="fill:#E7A1BA"')}</span><div><b>${esc(t)}</b><p>${md(b)}</p></div></div>`).join('')}</div>
+  <div class="card">${field('stuck', 'mine', D.T.my_rescue, 3)}</div></div>`;
+
+const qa = (key, list) => list.map(([q, n], i) => field(key, 'q' + i, q, Math.max(1, n))).join('');
+V.why = () => `${top('home', 'Home')}<div class="stag"><div class="k">the reason behind the first page</div><h1 class="h">Why I started</h1><p class="lead">${md(D.T.why_lead)}</p><div class="card">${qa('why', D.T.why_q)}</div></div>`;
+V.welcome = () => `${top('home', 'Home')}<div class="stag"><div class="k">for the days after a gap</div><h1 class="h">Welcome back</h1><p class="lead">${md(D.T.welcome_lead)}</p><div class="card">${qa('welcome', D.T.welcome_q)}</div>
+  <div class="center"><a class="pill" href="#today">Back to today's letter</a></div></div>`;
+
+function scale(key, area, ghost) {
+  const v = +get(key, 'sat_' + area) || 0, g = ghost ? +get('start', 'sat_' + area) || 0 : 0;
+  return `<div class="scale"><span>${esc(area)}</span>${Array.from({length: 10}, (_, i) => `<button data-k="${key}" data-sat="${esc(area)}" data-v="${i+1}" class="${v === i+1 ? 'on' : ''}${g === i+1 ? ' was' : ''}" aria-label="${esc(area)} ${i+1} of 10">${i+1}</button>`).join('')}</div>`;
+}
+V.start = () => `${top('home', 'Home')}<div class="stag"><div class="k">before your first letter</div><h1 class="h">My starting point</h1>
+  <div class="card"><span class="q">How satisfied am I right now? (tap 1–10)</span>${D.AREAS.map(a => scale('start', a)).join('')}</div>
+  <div class="card">${field('start', 'complaints', D.T.complaints, 3)}${field('start', 'hope', D.T.hope, 3)}${field('start', 'promise', D.T.promise, 2)}
+  <label class="q" for="start-sign">Signed</label><input class="tx" id="start-sign" data-k="start" data-f="sign" value="${esc(get('start', 'sign'))}" placeholder="your name"></div>
+  <div class="center"><a class="pill" href="#w1d1">Begin day 1</a></div></div>`;
+
+V.letter = () => `${top('weeks', 'My weeks')}<div class="stag"><div class="k">a letter for month one</div><h1 class="h">${esc(D.LETTER_T)}</h1>
+  <div class="card essay">${D.LETTER.map(p => `<p>${md(p)}</p>`).join('')}</div><div class="center"><a class="pill" href="#review">Look back on my month</a></div></div>`;
+
+V.review = () => {
+  const ms = SEQ.map(k => +get(k, 'mood')).filter(Boolean);
+  const avg = ms.length ? (ms.reduce((a, b) => a + b, 0) / ms.length).toFixed(1) : '–';
+  return `${top('weeks', 'My weeks')}<div class="stag"><div class="k">look how far you've come</div><h1 class="h">Month one review</h1>
+  <div class="tiles"><div class="tile"><span>letters written</span><div class="stat">${doneCount()}<small style="font-size:18px;color:var(--mauve)"> / 28</small></div></div>
+    <div class="tile"><span>average mood</span><div class="stat">${avg}<small style="font-size:18px;color:var(--mauve)"> / 5</small></div></div></div>
+  <div class="card">${field('review', 'most', D.T.most, 3)}</div>
+  <div class="card"><span class="q">How satisfied am I now? The dashed ring is where I started.</span>${D.AREAS.map(a => scale('review', a, true)).join('')}</div>
+  <div class="card">${field('review', 'more', D.T.more, 3)}${field('review', 'become', D.T.become, 2)}${field('review', 'amplify', D.T.amplify, 1)}</div>
+  <div class="center"><a class="pill" href="#end">One last note</a></div></div>`;
+};
+
+V.end = () => `<div class="stag center" style="padding-top:8vh"><svg class="spark" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M12 0C12.4 8.6 15.4 11.6 24 12 15.4 12.4 12.4 15.4 12 24 11.6 15.4 8.6 12.4 0 12 8.6 11.6 11.6 8.6 12 0Z"/></svg>
+  <div class="k" style="margin-top:18px">a final note</div><h1 class="h">Until your next letter</h1><p class="lead">${md(D.T.end_lead)}</p>
+  <div class="card"><b style="font:500 20px var(--serif);color:var(--rose)">${esc(D.T.full_t)}</b><p style="margin:6px 0 0">${md(D.T.full_b)}</p></div>
+  <p style="font:400 30px var(--script);color:var(--rose);margin:24px 0">with love, <span style="letter-spacing:.3em;font:600 14px var(--serif)">LETTINE</span></p>
+  <a class="pill soft" href="#home">Back home</a></div>`;
+
+/* ---------- router ---------- */
+const TAB = r => r === 'unlock' ? 'today' : r === 'home' ? 'home' : r === 'stuck' ? 'stuck' : (/^w\d(d\d|sun)$/.test(r) ? 'today' : (/^w\d$/.test(r) || ['weeks','letter','review','end'].includes(r)) ? 'weeks' : 'home');
+let cur = '';
+function resolve(r) {
+  let m;
+  if (r === 'today') return nextKey() || 'letter';
+  if (locked(r) || ((m = r.match(/^w([2-4])$/)) && weekLocked(+m[1])) || (!full() && ['letter','review','end'].includes(r))) return 'unlock';
+  if ((m = r.match(/^w([1-4])d([1-6])$/)) || (m = r.match(/^w([1-4])sun$/)) || (m = r.match(/^w([1-4])$/))) return r;
+  return V[r] && !['day','sun','week'].includes(r) ? r : 'home';
+}
+function html(r) {
+  let m;
+  if ((m = r.match(/^w([1-4])d([1-6])$/))) return V.day(+m[1], +m[2]);
+  if ((m = r.match(/^w([1-4])sun$/))) return V.sun(+m[1]);
+  if ((m = r.match(/^w([1-4])$/))) return V.week(+m[1]);
+  return V[r]();
+}
+function render(r, dir) {
+  cur = r;
+  app.innerHTML = `<section class="view ${dir}">${html(r)}</section>`;
+  document.querySelectorAll('#bar a').forEach(a => a.classList.toggle('on', a.dataset.t === TAB(r)));
+  app.querySelectorAll('textarea').forEach(grow);
+  requestAnimationFrame(() => requestAnimationFrame(() => app.querySelectorAll('[data-to]').forEach(c => c.style.strokeDashoffset = c.dataset.to)));
+  const t = { home: 'Dear, Myself', weeks: 'My weeks', stuck: 'Stuck? Start here' }[r];
+  document.title = t || (r.match(/^w\d/) ? `Day ${dayNo(r) || ''} · Dear, Myself`.replace('Day  · ', '') : 'Dear, Myself');
+}
+function go() {
+  const raw = location.hash.slice(1) || 'home';
+  const r = resolve(raw);
+  if (r !== raw) { history.replaceState(null, '', '#' + r); }
+  if (r === cur) return;
+  const a = SEQ.indexOf(cur), b = SEQ.indexOf(r);
+  const dir = a >= 0 && b >= 0 ? (b > a ? 'fwd' : 'back') : '';
+  const swap = () => { render(r, dir); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches && cur) {
+    document.startViewTransition(swap);
+  } else swap();
+}
+addEventListener('hashchange', go);
+
+/* ---------- interactions ---------- */
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+app.addEventListener('input', e => {
+  const t = e.target; if (!t.dataset.k) return;
+  if (t.tagName === 'TEXTAREA') grow(t);
+  setVal(t.dataset.k, t.dataset.f, t.value);
+});
+app.addEventListener('click', e => {
+  if (e.target.closest('#pv')) { preview = !preview; try { localStorage.setItem('dm.preview', preview ? '1' : '0'); } catch (x) {} render(cur, ''); toast(preview ? 'Previewing the free version' : 'Full journal unlocked for you ♡'); return; }
+  if (e.target.closest('#buy')) { const u = (window.LETTINE || {}).checkoutUrl; if (u) location.href = u; else toast('Checkout is coming soon ♡'); return; }
+  if (e.target.closest('#exportb')) { exportData(); return; }
+  const h = e.target.closest('[data-mood]');
+  if (h) {
+    const k = h.dataset.k, n = +h.dataset.mood, now = +get(k, 'mood') === n ? 0 : n;
+    setVal(k, 'mood', now);
+    h.parentElement.querySelectorAll('.heart').forEach(x => { const on = +x.dataset.mood === now; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+    if (now) toast(['', 'Gentle days count too ♡', 'Thank you for showing up', 'A steady day ♡', 'Lovely ♡', 'Hold on to this one ♡'][now]);
+    return;
+  }
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { const on = !tg.classList.contains('on'); tg.classList.toggle('on', on); tg.setAttribute('aria-pressed', on); setVal(tg.dataset.k, tg.dataset.toggle, on); if (on) toast('You made someone\'s day ♡'); return; }
+  const s = e.target.closest('[data-sat]');
+  if (s) {
+    const k = s.dataset.k, f = 'sat_' + s.dataset.sat, v = +s.dataset.v, now = +get(k, f) === v ? 0 : v;
+    setVal(k, f, now);
+    s.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.v === now));
+  }
+});
+app.addEventListener('submit', async e => {
+  if (e.target.id !== 'codeform') return;
+  e.preventDefault();
+  const v = $('#code').value; if (!v.trim()) return;
+  if (await tryCode(v)) { toast('All 28 days are yours ♡'); render(cur === 'unlock' ? 'home' : cur, ''); history.replaceState(null, '', '#home'); cur = 'home'; render('home', ''); }
+  else toast('That code didn\'t work. Check it and try again.');
+});
+function exportData() {
+  const blob = new Blob([JSON.stringify({ app: 'dear-myself', v: 1, saved: new Date().toISOString(), entries: E }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const d = new Date(); a.download = `dear-myself-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Backup saved ♡');
+}
+app.addEventListener('change', e => {
+  if (e.target.id !== 'importf') return;
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { const j = JSON.parse(t); if (!j || j.app !== 'dear-myself' || typeof j.entries !== 'object') throw 0;
+    for (const [k, v] of Object.entries(j.entries)) if (!E[k] || (v._t || 0) > (E[k]._t || 0)) E[k] = v;
+    persistLocal(); toast('Your letters are back ♡'); render(cur, ''); }).catch(() => toast('That file isn\'t a Dear, Myself backup.'));
+});
+/* swipe between days */
+let sx = 0, sy = 0, st = 0;
+app.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+app.addEventListener('touchend', e => {
+  if (SEQ.indexOf(cur) < 0 || document.activeElement?.matches('textarea,input')) return;
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) {
+    const i = SEQ.indexOf(cur), n = dx < 0 ? SEQ[i+1] : SEQ[i-1];
+    if (n) location.hash = n;
+  }
+}, { passive: true });
+/* hide the bar while typing on phones */
+addEventListener('focusin', e => { if (e.target.matches('textarea,input') && innerWidth < 700) $('#bar').classList.add('hide'); });
+addEventListener('focusout', () => $('#bar').classList.remove('hide'));
+
+/* ---------- cover ---------- */
+const cover = $('#cover');
+function openCover() { cover.classList.add('gone'); setTimeout(() => cover.remove(), 900); }
+$('#open').addEventListener('click', () => { openCover(); if (!location.hash) location.hash = 'home'; });
+if (location.hash && location.hash !== '#home') cover.remove();
+
+go();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
